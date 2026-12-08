@@ -1,0 +1,10 @@
+import * as s from "../core/validation/index.js";
+import type { EnumSchema } from "../core/validation/schema.js";
+
+export const TaskStatus = {
+  Active: "ACTIVE",
+  Inactive: "INACTIVE",
+} as const;
+export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus] | (string & {});
+
+export const taskStatusSchema: EnumSchema<TaskStatus> = s.enumOf<TaskStatus>(TaskStatus);
